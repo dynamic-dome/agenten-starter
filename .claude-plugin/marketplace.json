@@ -1,0 +1,13 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "agenten-starter",
+  "description": "Kleines Startpaket für die Arbeit mit Coding-Agenten",
+  "owner": { "name": "Dominic Meiser" },
+  "plugins": [
+    {
+      "name": "agenten-starter",
+      "source": "./plugins/agenten-starter",
+      "description": "Sieben Skills und eine getestete Befehlssperre für den Einstieg mit Claude Code"
+    }
+  ]
+}

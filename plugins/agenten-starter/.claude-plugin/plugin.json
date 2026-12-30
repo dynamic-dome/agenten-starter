@@ -1,0 +1,7 @@
+{
+  "name": "agenten-starter",
+  "version": "0.1.0",
+  "description": "Sieben Skills und eine getestete Befehlssperre für den Einstieg mit Claude Code",
+  "author": { "name": "Dominic Meiser" },
+  "license": "MIT"
+}
