@@ -1,5 +1,11 @@
 # Änderungen
 
+## 0.2.0 (30.12.2026)
+- `regelkreis`: durchgerechnetes Beispiel und Rechner für Schwellen (`schwelle.py`).
+- `helfer-beauftragen`: schwacher und guter Auftrag im Vergleich, Skript für offene Modelle (`frage_modell.py`).
+- `docs/offene-modelle.md`: Weg A zum Ausprobieren.
+- Codex-Gegenprüfung vor der Veröffentlichung: neun Befunde behoben, unter anderem Proxy-Umgehung für lokale Adressen.
+
 ## 0.1.1 (30.12.2026)
 - Gegenprobe berichtigt: Eine fehlende Skriptdatei belegte den Ausfallschutz nicht, ein fehlender Interpreter schon.
 - Sperre startet persönlich in `settings.local.json`, fürs Team erst nach Absprache.

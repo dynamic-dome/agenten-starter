@@ -2,7 +2,7 @@
 
 ## Voraussetzungen
 - Claude Code ab 2.1.295
-- Python 3.9 oder neuer für die Befehlssperre, keine weiteren Pakete
+- Python 3.9 oder neuer für die Befehlssperre und zwei kleine Skripte, keine weiteren Pakete
 - Freigabe durch die eigene IT, wenn es in einer Firma läuft
 
 ## Skills

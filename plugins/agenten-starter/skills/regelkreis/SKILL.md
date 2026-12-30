@@ -17,12 +17,24 @@ Ausfall:      <was gilt, wenn die Messung fehlt?>
 Rückweg:      <wann wird der Regelkreis abgeschaltet?>
 ```
 
-Prüfe den Entwurf:
+## Zahlen herleiten
+
+Lies vor dem ersten Entwurf `${CLAUDE_SKILL_DIR}/beispiel.md`, dort ist ein Fall komplett durchgerechnet.
+
+1. **Schlecht festlegen**, bevor gezählt wird: Woran erkennt ein Prüfender den schlechten Fall in Sekunden?
+2. **Grenzquote** ausrechnen, ab der es sich nicht mehr lohnt: (Aufwand ohne Helfer − fester Aufwand mit Helfer) / Zusatzaufwand im schlechten Fall. Zum festen Aufwand gehören Prüfung, Betrieb und die Messung selbst, je Stück umgelegt.
+3. **Ausgangsquote** messen. Fehlt sie, nenne sie eine Annahme und plane zuerst eine Zählphase.
+4. **Schwelle** wählen, die beide trennt: `python "${CLAUDE_SKILL_DIR}/scripts/schwelle.py" <Blockgröße> <Ausgangsquote> <Grenzquote>` zeigt Fehlalarm und Erkennung. Trennt keine Zeile gut, den Block vergrößern. Eingegriffen wird, sobald die Schwelle erreicht ist, nicht erst am Blockende.
+
+Unter etwa 20 Ergebnissen im Monat keine Quote bilden, sondern jeden schlechten Fall einzeln ansehen.
+
+## Entwurf prüfen
 
 - **Schummelprobe:** Wie ließe sich die Zahl verbessern, während die Arbeit schlechter wird? Ergänze eine zweite Größe, die das zeigt.
 - **Verzögerung:** Greife erst wieder ein, wenn die Wirkung des letzten Eingriffs messbar sein kann.
 - **Flattern:** Setze für Ein- und Ausschalten verschiedene Schwellen.
-- **Fehlende Daten** sind „unbekannt“, nie „in Ordnung“.
+- **Wirksamkeit:** Der Eingriff muss die Zahl selbst verändern können. Eine Meldung allein kann das nicht.
+- **Fehlende Daten** sind „unbekannt“, nie „in Ordnung“. Könnten sie die Entscheidung kippen, gilt der ganze Block als unbekannt.
 
 Fertig, wenn einmal vorgeführt ist, dass ein schlechter Wert den Eingriff auslöst.
 

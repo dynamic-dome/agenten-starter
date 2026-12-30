@@ -12,7 +12,25 @@ Idee: Claude Code plant, verteilt und prüft. Selbst gehostete Modelle wie Qwen,
 
 Empfehlung: mit A beginnen, B erst, wenn A an echten Aufgaben überzeugt.
 
-## Anbindung
+## Weg A ausprobieren
+
+Das Skript `frage_modell.py` liegt beim Skill `helfer-beauftragen`, braucht nur Python und spricht jede OpenAI-kompatible Schnittstelle an. Vor dem Start von Claude Code setzen:
+
+```bash
+export HELFER_URL="https://llm.example.com/v1"
+export HELFER_MODELL="qwen-coder"
+export HELFER_KEY="…"   # nur falls der Server einen Schlüssel verlangt
+```
+
+PowerShell: `$env:HELFER_URL = "https://llm.example.com/v1"` und so weiter. Den Schlüssel nie in eine Datei im Projekt schreiben.
+
+Dann zu Claude: „Lass das offene Modell diese Datei zusammenfassen und prüf das Ergebnis.“ Claude nutzt dafür `helfer-beauftragen`.
+
+- Unverschlüsselte Adressen nimmt das Skript nur auf dem eigenen Rechner an, Umleitungen folgt es nicht.
+- Abgeschnittene und leere Antworten meldet es als Fehler. Denkende Modelle brauchen oft ein höheres `HELFER_MAX_TOKENS`.
+- Getestet mit einem lokalen Qwen3 (4B) über Ollama, nicht mit vLLM, LiteLLM oder DeepSeek.
+
+## Weg B vorbereiten
 
 Viele Modellserver und Gateways (etwa vLLM, Ollama, LiteLLM) bieten eine OpenAI-kompatible Schnittstelle. Gebraucht werden Adresse, Modellname und ein Schlüssel aus einer Umgebungsvariable.
 
@@ -62,7 +80,7 @@ Beide Beispiele folgen der Dokumentation und sind hier nicht gegen einen Server 
 
 ## Lohnt es sich?
 
-Zehn echte Aufgaben auswählen und jede mit drei Varianten lösen: leitendes Modell allein, kleines Claude-Modell als Helfer, offenes Modell als Helfer.
+Mit zehn echten Aufgaben anfangen, das zeigt grobe Unterschiede, noch keine verlässliche Quote. Für eine Schwelle im Dauerbetrieb hilft der Skill `regelkreis`. Die Aufgaben auswählen und jede mit drei Varianten lösen: leitendes Modell allein, kleines Claude-Modell als Helfer, offenes Modell als Helfer.
 
 | Aufgabe | Variante | übernommen? | Nacharbeit (Min.) | Kosten gesamt |
 |---|---|---|---|---|
