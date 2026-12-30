@@ -33,6 +33,8 @@ Viele Modellserver und Gateways (etwa vLLM, Ollama, LiteLLM) bieten eine OpenAI-
 }
 ```
 
+Das Beispiel folgt der aktuellen Doku. Ältere Versionen nutzen andere Feldnamen, deshalb zuerst die installierte Version prüfen.
+
 Ohne Oberfläche starten: `opencode run --model intern/qwen-coder "<Auftrag>"`. Das Modell immer angeben, sonst kann der Auftrag bei einem voreingestellten Anbieter landen.
 
 **Pi**, `models.json` ([Doku](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/models.md)):

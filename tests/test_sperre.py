@@ -11,7 +11,8 @@ GESPERRT = [
     "rm -rf build", "rm -r build", "rm -fr build", "rm --recursive build", "rm build -R",
     "cd x && rm -rf y", "/bin/rm -rf y", 'bash -c "rm -rf y"',
     "find . -name '*.tmp' -delete",
-    "Remove-Item -Recurse -Force build", "Remove-Item build -r", "rmdir /s build",
+    "Remove-Item -Recurse -Force build", "Remove-Item build -r", "rmdir /s build", "cd x; del /s y",
+    "git checkout -f main", "git branch -D alt",
     "git reset --hard", "git reset --hard --gegenprobe", "git -C repo reset --hard HEAD~1",
     "git clean -fd", "git clean -d --force",
     "git checkout -- .", "git checkout .", "git restore .", "git restore --staged --worktree .",
@@ -28,7 +29,7 @@ ERLAUBT = [
     "git reset HEAD datei", "git clean -n", "git clean -nfd", "git clean -fd --dry-run", "git checkout main", "git checkout -b neu", "git restore datei.py",
     "git restore ./src/a.py", "git restore --staged .", "git restore -S .", "git push origin main", "git push -u origin feature-f", "git stash", "git stash pop",
     "sqlite3 a.db 'select * from kunden'",
-    "cat .env.example", "node -e 'console.log(process.env.HOME)'", "cat .envrc", "echo formular", "truncate -s 0 log.txt",
+    "cat .env.example", "node -e 'console.log(process.env.HOME)'", "cat .envrc", "echo formular", 'grep "del" -r src', "git branch -d alt", "truncate -s 0 log.txt",
     "python -m unittest", "grep -r model src", "git log --format=%h",
 ]
 

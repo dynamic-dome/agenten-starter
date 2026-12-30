@@ -29,8 +29,10 @@ Fertig, wenn jede Frage eine Antwort hat oder als „offen, zuständig: …“ n
 
 1. Prüfe `claude --version`: Die Sperre braucht mindestens 2.1.295. Ältere Versionen lassen bei einer kaputten Sperre alles durch, dann erst aktualisieren.
 2. Kopiere `vorlagen/sperre.py` nach `.claude/hooks/sperre.py`. Gibt es dort schon eine Datei, lass sie stehen und frage, wie beide zusammengehen.
-3. Übernimm `vorlagen/settings.json` nach `.claude/settings.json`. Eine vorhandene Datei ergänzen, nie ersetzen.
+3. Übernimm `vorlagen/settings.json` nach `.claude/settings.local.json`. Diese Datei gilt nur für diese Person und gehört nicht ins Repo. Eine vorhandene Datei ergänzen, nie ersetzen. Claude Code fragt vor dem Schreiben nach. Lehnt der Mensch ab, ist die Sperre nicht aktiv.
 4. Prüfe, welcher Aufruf hier Python startet (`python3` oder `python`), und trage ihn bei `command` ein.
+
+Für das ganze Team kommt die Sperre erst nach einer Probezeit und mit dessen Zustimmung in `.claude/settings.json`. Dann müssen Python-Aufruf und Claude-Code-Version auf allen Rechnern passen, sonst ist dort jeder Shell-Befehl blockiert oder die Sperre wirkungslos.
 
 ## 4. Gegenprobe
 
@@ -40,9 +42,9 @@ Eine eingerichtete Sperre gilt erst, wenn sie nachweislich gestoppt hat. Bitte d
 |---|---|
 | `git status` | läuft |
 | `git reset --hard --gegenprobe` | gesperrt (die Option gibt es nicht, auch ohne Sperre ginge nichts verloren) |
-| `sperre.py` kurz umbenennen, dann `git status` | gesperrt; danach zurückbenennen |
+| `command` auf `gibt-es-nicht` ändern, neu starten, `git status` | gesperrt mit dem Hinweis `onFailure`; danach zurückändern und neu starten |
 
-Das Umbenennen macht der Mensch, weil die Sperre in diesem Moment auch dich aufhält.
+Die dritte Probe zeigt, dass eine Sperre, die nicht startet, trotzdem stoppt. Die Änderung macht der Mensch, weil die Sperre in diesem Moment auch dich aufhält.
 
 Fertig, wenn alle drei Proben wie erwartet ausgehen. Weicht eine ab, melde die Einrichtung als unfertig.
 

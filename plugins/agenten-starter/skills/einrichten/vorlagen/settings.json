@@ -13,6 +13,9 @@
       "Bash(git push *)",
       "Bash(gh pr merge *)",
       "Bash(glab mr merge *)",
+      "PowerShell(git push *)",
+      "PowerShell(gh pr merge *)",
+      "PowerShell(glab mr merge *)",
       "Edit(.claude/**)"
     ]
   },

@@ -26,8 +26,12 @@ Aufruf: `/agenten-starter:<skill>`. Claude lädt passende Skills auch von selbst
 Die Installation allein schaltet die Sperre nicht ein, das macht erst `einrichten` je Projekt. Danach liest sie jeden Bash- und PowerShell-Befehl, bevor er läuft. Sie stoppt zum Beispiel rekursives Löschen, `git reset --hard`, erzwungenes Pushen und Zugriffe auf `.env`. Startet sie nicht, wird der Befehl blockiert.
 
 - Sie schützt vor Versehen, nicht vor Absicht. Ein Skript, das selbst löscht, erkennt sie nicht.
-- Sie stoppt manchmal zu viel, etwa wenn ein gesperrter Befehl nur in einem Text vorkommt.
+- Die Liste ist kurz. Durch kommen zum Beispiel `git restore src/`, `DELETE FROM …` und `docker compose down -v`.
+- Sie stoppt manchmal zu viel, etwa `cp .env.example .env` oder einen gesperrten Befehl in einem Text.
 - Sie ersetzt keine Datensicherung, keine getrennten Zugänge und keine Sandbox.
+
+**Abschalten:** den Hook-Eintrag aus `.claude/settings.local.json` entfernen und Claude Code neu starten.
+**Aktualisieren:** Ein Plugin-Update ändert die Kopie im Projekt nicht. `einrichten` erneut aufrufen und vergleichen.
 
 Eigene Regeln: Liste `REGELN` in `sperre.py` ergänzen, dazu je ein Beispiel, das gestoppt wird, und eins, das durchkommt.
 
